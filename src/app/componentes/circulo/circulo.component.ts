@@ -35,7 +35,6 @@ import { Circulo } from '../../modelos/circulo';
   ],
 })
 export class CirculoComponent {
-  // Formulario reactivo: el radio es obligatorio y debe ser mayor que cero.
   formulario = new FormGroup({
     radio: new FormControl<number | null>(null, [Validators.required, Validators.min(0.01)]),
   });

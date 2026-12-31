@@ -16,10 +16,6 @@ import {
 
 import { TrianguloEscaleno } from '../../modelos/triangulo-escaleno';
 
-/**
- * Validador del formulario completo: compara los tres lados entre sí.
- * Devuelve null si forman un triángulo escaleno, o el error encontrado.
- */
 function validarEscaleno(formulario: AbstractControl): ValidationErrors | null {
   const { ladoA, ladoB, ladoC } = formulario.value;
 
