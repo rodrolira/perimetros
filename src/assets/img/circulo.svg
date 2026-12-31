@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 170" font-family="Arial, sans-serif">
+  <rect width="320" height="170" rx="8" fill="#ffffff"/>
+  <g fill="#9b1c3a" font-size="15">
+    <text x="12" y="34" font-size="18" font-weight="bold">P = 2 · π · r</text>
+    <text x="12" y="66">P: perímetro</text>
+    <text x="12" y="90">d: diámetro</text>
+    <text x="12" y="114">r: radio</text>
+    <text x="12" y="138">π: 3.1416</text>
+  </g>
+  <circle cx="235" cy="85" r="65" fill="#fff4ec" stroke="#f26b21" stroke-width="3"/>
+  <line x1="170" y1="85" x2="300" y2="85" stroke="#2f5d9b" stroke-width="2"/>
+  <line x1="235" y1="85" x2="281" y2="39" stroke="#1f9d55" stroke-width="2"/>
+  <circle cx="235" cy="85" r="3" fill="#222222"/>
+  <text x="246" y="58" font-size="16" font-weight="bold" fill="#1f9d55">r</text>
+  <text x="230" y="106" font-size="16" font-style="italic" fill="#2f5d9b">d</text>
+</svg>

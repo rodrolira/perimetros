@@ -40,6 +40,9 @@ module.exports = defineConfig([
   {
     files: ['**/*.html'],
     extends: [angular.configs.templateRecommended, angular.configs.templateAccessibility],
-    rules: {},
+    rules: {
+      // El taller pide usar la directiva *ngIf en lugar del bloque @if.
+      '@angular-eslint/template/prefer-control-flow': 'off',
+    },
   },
 ]);

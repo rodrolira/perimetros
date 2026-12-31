@@ -1,0 +1,65 @@
+<!-- Tarjeta con la información de la figura -->
+<ion-card>
+  <ion-card-header>
+    <ion-card-title>Triángulo</ion-card-title>
+    <ion-card-subtitle>Perímetro</ion-card-subtitle>
+  </ion-card-header>
+  <ion-card-content>
+    <p>
+      El perímetro de un triángulo es la suma de las longitudes de sus tres lados. En un triángulo escaleno, los tres
+      lados son distintos.
+    </p>
+    <ion-img src="assets/img/triangulo.svg" alt="Triángulo escaleno de lados a, b y c. Fórmula: P = a + b + c" />
+  </ion-card-content>
+</ion-card>
+
+<!-- Formulario reactivo para pedir los tres lados -->
+<form [formGroup]="formulario" class="ion-padding-horizontal">
+  <ion-input
+    type="number"
+    inputmode="decimal"
+    fill="solid"
+    label="Lado A (cm)"
+    labelPlacement="stacked"
+    errorText="Ingresa un valor mayor que 0"
+    formControlName="ladoA"
+    (ionInput)="borrarResultado()"
+  />
+  <ion-input
+    type="number"
+    inputmode="decimal"
+    fill="solid"
+    label="Lado B (cm)"
+    labelPlacement="stacked"
+    errorText="Ingresa un valor mayor que 0"
+    formControlName="ladoB"
+    (ionInput)="borrarResultado()"
+  />
+  <ion-input
+    type="number"
+    inputmode="decimal"
+    fill="solid"
+    label="Lado C (cm)"
+    labelPlacement="stacked"
+    errorText="Ingresa un valor mayor que 0"
+    formControlName="ladoC"
+    (ionInput)="borrarResultado()"
+  />
+
+  <!-- Mensajes del validador validarEscaleno -->
+  <ion-text color="danger" *ngIf="formulario.hasError('ladosIguales')">
+    <p>En un triángulo escaleno los tres lados deben ser distintos.</p>
+  </ion-text>
+  <ion-text color="danger" *ngIf="formulario.hasError('noFormaTriangulo')">
+    <p>Con esas medidas no se forma un triángulo: cada lado debe ser menor que la suma de los otros dos.</p>
+  </ion-text>
+
+  <ion-button type="button" [disabled]="formulario.invalid" (click)="calcularPerimetro()">
+    Calcular el perímetro
+  </ion-button>
+</form>
+
+<!-- El mensaje aparece solo después de presionar el botón -->
+<ion-text *ngIf="perimetro !== null">
+  <p class="ion-padding-horizontal">El perímetro es {{ perimetro }} cm</p>
+</ion-text>
